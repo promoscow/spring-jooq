@@ -1,1 +1,1 @@
-rootProject.name = "jooq"
+rootProject.name = "spring-jooq"
