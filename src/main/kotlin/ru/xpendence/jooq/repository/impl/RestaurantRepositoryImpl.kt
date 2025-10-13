@@ -8,7 +8,7 @@ import ru.xpendence.jooq.repository.entity.tables.Dishes
 import ru.xpendence.jooq.repository.entity.tables.Orders
 import ru.xpendence.jooq.repository.entity.tables.Restaurants
 import ru.xpendence.jooq.repository.mapper.toRestaurant
-import java.util.UUID
+import java.util.*
 
 @Repository
 class RestaurantRepositoryImpl(
@@ -49,7 +49,7 @@ class RestaurantRepositoryImpl(
 
     override fun getAllByUserOrdered(userId: UUID): List<Restaurant> =
         dsl
-            .select(Restaurants.RESTAURANTS.ID, Restaurants.RESTAURANTS.NAME)
+            .select(Restaurants.RESTAURANTS.ID , Restaurants.RESTAURANTS.NAME)
             .from(Restaurants.RESTAURANTS)
             .rightJoin(Dishes.DISHES).on(Dishes.DISHES.RESTAURANT_ID.eq(Restaurants.RESTAURANTS.ID))
             .rightJoin(Orders.ORDERS).on(Orders.ORDERS.DISH_ID.eq(Dishes.DISHES.ID))
